@@ -16,7 +16,7 @@ export default function HomePage() {
 <div className="floor" aria-hidden="true" />
 <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '24px' }}>
 <p className="mono" style={{ margin: '0', fontSize: '14px', color: '#5fd4d0' }}>&gt; security_readiness_assessment<span className="cursor" aria-hidden="true" /></p>
-<h1>รู้ช่องโหว่<br /><span className="glitch" data-t="ก่อนคนอื่นรู้" style={{ color: '#5fd4d0' }}>ก่อนคนอื่นรู้</span></h1>
+<h1>รู้ช่องโหว่<br /><span className="glitch" data-t="ก่อนคนอื่นรู้" aria-hidden="true" style={{ color: '#5fd4d0' }}>ก่อนคนอื่นรู้</span><span className="iv-sr">ก่อนคนอื่นรู้</span></h1>
 <p style={{ margin: '0', fontSize: 'clamp(17px,1.6cqi,21px)', color: '#a9c2c5', maxWidth: '540px' }}>ประเมินระบบหนึ่งขอบเขตที่สำคัญที่สุดของคุณ เรียงความเสี่ยงตามผลกระทบ แล้วส่งแผนแก้ที่ทีมทำต่อได้และตรวจซ้ำได้</p>
 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}><a href="#method" className="btn btn-cyan">ดูขอบเขตงาน</a><a href="#report" className="btn btn-line">ดูตัวอย่างรายงาน</a></div>
 <p className="mono" style={{ margin: '0', fontSize: '13px', color: '#7f9ea1' }}>for: CISO · CIO · เจ้าของระบบสำคัญ · สถานะ: กำลังเตรียมเปิดให้บริการ ยังไม่รับงาน</p>

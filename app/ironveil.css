@@ -144,3 +144,5 @@
 /* Motion waits for the pause control (components/motion-toggle.tsx sets data-motion-ready). */
 .v:not([data-motion-ready]) *,.v:not([data-motion-ready]) *::before,.v:not([data-motion-ready]) *::after{animation-play-state:paused!important}
 .v:not([data-motion-ready]) .log p{opacity:1;animation:none}
+.v .iv-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.v:not([data-motion-ready]) .iv-motion{visibility:hidden}

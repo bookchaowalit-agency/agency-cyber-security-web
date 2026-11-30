@@ -16,10 +16,10 @@ export function IronveilHeader({ onHome = false }: Readonly<{ onHome?: boolean }
         <span className="mono">IRONVEIL</span>
       </a>
       <nav aria-label="หลัก" className="mono iv-nav">
-        <a href={`${base}#method`}>/method</a>
-        <a href={`${base}#report`}>/report</a>
-        <a href={`${base}#boundary`}>/scope</a>
-        <Link href={servicePath}>/service</Link>
+        <a href={`${base}#method`} lang="en">/method</a>
+        <a href={`${base}#report`} lang="en">/report</a>
+        <a href={`${base}#boundary`} lang="en">/scope</a>
+        <Link href={servicePath} lang="en">/service</Link>
         <a href={`${base}#boundary`} className="btn btn-cyan">ดูขอบเขตงาน</a>
       </nav>
     </header>
