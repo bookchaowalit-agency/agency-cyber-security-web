@@ -1,7 +1,44 @@
-# Local Noto Thai fonts
+# Local fonts
 
-The application loads these fonts through `next/font/local`; production builds
-and visitors do not request Google Fonts. Both WOFF2 files are lossless format
+The application loads its fonts through `next/font/local` (`app/layout.tsx`); production builds and
+visitors never request Google Fonts.
+
+## IRONVEIL fonts (loaded)
+
+Since the IRONVEIL rebrand (2026-11-30) the site loads only these files, taken unchanged from the
+fontsource 5.3.0 npm packages (`@fontsource/ibm-plex-sans-thai`, `@fontsource-variable/jetbrains-mono`):
+
+| File | Family / subset / weight | SHA-256 | Bytes |
+| --- | --- | --- | --- |
+| `IBMPlexSansThai-latin-400.woff2` | IBM Plex Sans Thai, latin, 400 | `82ddd36544e4776857cce6ab26d0e509d10c1eeddf872c1b16f421489b0096a7` | 17,736 |
+| `IBMPlexSansThai-latin-600.woff2` | IBM Plex Sans Thai, latin, 600 | `2a1bc932c82cf188c06d8f29797dd31bc0604229571e08f340d816aa9e4014b4` | 18,992 |
+| `IBMPlexSansThai-latin-700.woff2` | IBM Plex Sans Thai, latin, 700 | `ed45a51e88e4dac8cd8e0279327b96d3c899bb4c8a4acccd07f296c470284bba` | 18,016 |
+| `IBMPlexSansThai-thai-400.woff2` | IBM Plex Sans Thai, thai, 400 | `2d66381c26d32bf2a95bfe559d1a5ed5475fcdac3fa128e45a33301010d42056` | 11,804 |
+| `IBMPlexSansThai-thai-600.woff2` | IBM Plex Sans Thai, thai, 600 | `ea935955dc3bccb684f8fb772dbd429250dd0d3dfee9483995a3ee3456471df8` | 11,804 |
+| `IBMPlexSansThai-thai-700.woff2` | IBM Plex Sans Thai, thai, 700 | `0862e44c00761da16f929a078d2c6d5ed302b9eef84b143bc1c5a1c8a3a31878` | 11,944 |
+| `JetBrainsMono-Latin-Variable.woff2` | JetBrains Mono, latin, variable 100–800 | `18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e` | 40,404 |
+
+CSS variables: `--font-plex-latin`, `--font-plex-thai` and `--font-jetbrains-mono`. `app/globals.css`
+builds `--sans` as Latin Plex, then Thai Plex (each glyph comes from the subset that has it), and
+`--mono` from JetBrains Mono; `app/ironveil.css` maps the design's font names to those (`--iv-sans`,
+`--iv-mono`), SVG `<text>` included.
+
+Licences: both families are under the SIL Open Font License 1.1. Each family's full licence text with
+its copyright notice ships next to the files, copied unchanged from the fontsource 5.3.0 package
+`LICENSE`, and again in `public/fonts-licenses/` so the static export distributes it:
+
+- IBM Plex Sans Thai: [OFL-IBMPlexSansThai.txt](OFL-IBMPlexSansThai.txt) (Copyright 2019 IBM Corp.).
+- JetBrains Mono: [OFL-JetBrainsMono.txt](OFL-JetBrainsMono.txt) (Copyright 2020 The JetBrains Mono
+  Project Authors).
+
+`OFL.txt` belongs to the Noto fonts below.
+
+## Noto Thai fonts (no longer loaded)
+
+The Noto files below are kept in the repository but are not loaded since the rebrand. The section is
+the original record of their source.
+
+Both WOFF2 files are lossless format
 conversions of the official variable Noto Thai v2.002 fonts. No glyphs, weights,
 width axes or layout features were subset or removed.
 

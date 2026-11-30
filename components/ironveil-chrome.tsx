@@ -1,0 +1,37 @@
+import Link from 'next/link';
+import { pseoService } from '@/lib/pseo';
+
+// Header and footer from the approved IRONVEIL design, shared by the home page and the service pages.
+// On the home page the section links are in-page anchors; elsewhere they point back to the home page.
+// Standalone brand: no links to other sites. [LEGAL ENTITY] stays a placeholder until the owner fills it.
+// The service is not open yet, so the header CTA points at the scope, not at a request.
+export const servicePath = `/services/${pseoService.slug}`;
+
+export function IronveilHeader({ onHome = false }: Readonly<{ onHome?: boolean }>) {
+  const base = onHome ? '' : '/';
+  return (
+    <header className="wrap iv-header">
+      <a href={onHome ? '#top' : '/'} className="iv-brand">
+        <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2L27 6.5V16C27 24 21.5 29.5 15 32C8.5 29.5 3 24 3 16V6.5Z" fill="#0e3b43" stroke="#5fd4d0" strokeWidth="1.6" /><path d="M10 17L14 21L21 12" stroke="#5fd4d0" strokeWidth="2.2" fill="none" strokeLinecap="square" /></svg>
+        <span className="mono">IRONVEIL</span>
+      </a>
+      <nav aria-label="หลัก" className="mono iv-nav">
+        <a href={`${base}#method`}>/method</a>
+        <a href={`${base}#report`}>/report</a>
+        <a href={`${base}#boundary`}>/scope</a>
+        <Link href={servicePath}>/service</Link>
+        <a href={`${base}#boundary`} className="btn btn-cyan">ดูขอบเขตงาน</a>
+      </nav>
+    </header>
+  );
+}
+
+export function IronveilFooter() {
+  return (
+    <footer className="wrap iv-footer">
+      <span><strong className="mono">IRONVEIL</strong> · ให้บริการโดย [LEGAL ENTITY]</span>
+      {/* Disclosure and terms links come back once those pages exist. */}
+      <nav aria-label="ท้ายหน้า"><Link href="/privacy">ความเป็นส่วนตัว</Link><span className="mono">กำลังเตรียมเปิดให้บริการ</span></nav>
+    </footer>
+  );
+}

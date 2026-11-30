@@ -1,8 +1,8 @@
-# Cyber & Security — Security operations console
+# IRONVEIL — Security readiness assessment
 
 ## Visual authority
 
-เว็บนี้เป็น public showcase แบบ static สำหรับ Cyber & Security และใช้ visual world เฉพาะของ vertical นี้: terminal black / cyan / ghost state
+เว็บนี้เป็น static site ของแบรนด์ IRONVEIL (แบรนด์เดี่ยว ไม่ลิงก์ไปแบรนด์อื่น) ใช้ visual world: deep teal black #071012 / cyan #5fd4d0 / signal red #ff4d6d ตาม canvas design ที่อนุมัติ (Ironveil-Home) ซึ่ง port ไว้ใน `app/page.tsx` และ `app/ironveil.css`
 
 ## First viewport
 
@@ -20,4 +20,4 @@ Artifact ใช้ geometry ที่อธิบายภาษาของ ver
 
 ## Quality floor
 
-รักษา Thai glyphs ด้วย Noto Sans Thai/Noto Serif Thai, visible focus, skip link, 390px responsive layout, reduced-motion behavior และ contrast ที่อ่านได้จริง ห้ามเติม client claims, testimonials, pricing, credentials, lead form หรือ backend โดยไม่มี approval และ evidence
+รักษา Thai glyphs ด้วย IBM Plex Sans Thai และ JetBrains Mono แบบ local font (`app/fonts/README.md`), visible focus, skip link, 390px responsive layout, reduced-motion behavior และ contrast ที่อ่านได้จริง ห้ามเติม client claims, testimonials, pricing, credentials, lead form หรือ backend โดยไม่มี approval และ evidence

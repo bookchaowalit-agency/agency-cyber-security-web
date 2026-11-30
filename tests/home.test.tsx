@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import NotFound from "@/app/not-found";
+import PrivacyPage from "@/app/privacy/page";
 import ServicesPage from "@/app/services/page";
 import Home from "@/app/page";
 import ServicePage from "@/app/services/[slug]/page";
@@ -11,20 +12,57 @@ import { site } from "@/lib/site";
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "font-var" }) }));
 
 describe("home page", () => {
-  it("renders the agency promise, offer, scope and the no-lead-form notice", () => {
+  const text = (html: string) => html.replace(/<[^>]*>/g, "");
+
+  it("renders the IRONVEIL brand and no old group brand", () => {
     const html = renderToString(<Home />);
-    expect(html.replace(/<[^>]*>/g, "")).toContain(site.promise);
-    expect(html).toContain(site.offer);
-    for (const item of site.scope) expect(html.replace(/<[^>]*>/g, "")).toContain(item.replace(/&/g, "&amp;"));
-    expect(html).toContain("ยังไม่มี lead form หรือการรับข้อมูลลูกค้า");
-    expect(html).toContain("no client claims");
+    expect(text(html)).toContain("IRONVEIL");
+    expect(html).not.toMatch(/solo empire/i);
+    expect(html).not.toMatch(/bookchaowalit/i);
   });
 
-  it("links to the service page from the nav and the hero", () => {
+  it("renders the design copy: promise, sample labels, the do / do-not boundary and placeholders", () => {
+    const html = renderToString(<Home />);
+    expect(text(html)).toContain(site.promise);
+    expect(html).toContain('data-t="ก่อนคนอื่นรู้"');
+    expect(html).toContain("ตัวอย่าง");
+    expect(html).toContain("(ข้อมูลเป็นตัวอย่าง)");
+    expect(html).toContain("เราไม่ทำ");
+    expect(html).toContain("เฝ้าระบบ 24/7 หรือ managed security");
+    expect(html).toContain("รับมือเหตุฉุกเฉินที่กำลังเกิด");
+    expect(html).toContain("[LEGAL ENTITY]");
+    expect(html).toContain('role="group" aria-label="ตัวอย่างบันทึกการประเมิน"');
+    expect(html).toContain("จำกัดให้เข้าได้จากเครือข่ายภายในหรือ VPN เท่านั้น (และเพิ่ม SSO)");
+  });
+
+  it("is honest that requests are not open: no form, no contact line, no booking, CTAs point at the scope", () => {
+    const html = renderToString(<Home />);
+    expect(html).not.toMatch(/<form|<input|<textarea/);
+    expect(html).not.toContain("mailto:");
+    expect(html).not.toContain("[CONTACT EMAIL]");
+    expect(html).not.toContain("ขอประเมินเบื้องต้น");
+    expect(html).not.toContain("book --call");
+    expect(html).toContain("กำลังเตรียมเปิดให้บริการ ยังไม่เปิดรับคำขอประเมิน");
+    expect(html).not.toMatch(/href="#request"/);
+    expect(html).toContain('href="#method" class="btn btn-cyan">ดูขอบเขตงาน</a>');
+    expect(html).toContain('href="#boundary" class="btn btn-cyan">ดูขอบเขตงาน</a>');
+    expect(html).not.toMatch(/href="https?:/);
+    // Footer: only real pages (the privacy notice), no placeholder links.
+    expect(html.slice(html.lastIndexOf("<footer")).match(/href="[^"]*"/g)).toEqual(['href="/privacy"']);
+  });
+
+  it("makes the sample table keyboard-reachable and offers a pause control for looping motion", () => {
+    const html = renderToString(<Home />);
+    expect(html).toMatch(/tabindex="0" role="region" aria-label="ตาราง remediation map \(ตัวอย่าง\)"/);
+    expect(html).toContain('<button type="button" class="iv-motion mono" aria-pressed="false">หยุดภาพเคลื่อนไหว</button>');
+  });
+
+  it("links to the service page from the header nav", () => {
     const html = renderToString(<Home />);
     // next/link adds the trailing slash only inside a Next build (trailingSlash: true); the export output is checked in the UI gate.
     const links = html.match(new RegExp(`href="/services/${pseoService.slug}/?"`, "g")) ?? [];
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(1);
+    expect(html).toContain('id="main-content"');
   });
 });
 
@@ -37,6 +75,8 @@ describe("service page", () => {
     }
     expect(html).toContain(pseoService.readiness);
     expect(html).toContain("no inquiry intake");
+    expect(html).toContain("IRONVEIL");
+    expect(html).not.toMatch(/solo empire|bookchaowalit/i);
     expect(html).toContain('type="application/ld+json"');
   });
 });
@@ -47,6 +87,16 @@ describe("services index and 404", () => {
     expect(html).toContain(pseoService.title);
     expect(html).toMatch(new RegExp(`href="/services/${pseoService.slug}/?"`));
     expect(html).toContain("public-safe · no inquiry intake");
+  });
+
+  it("renders a privacy notice that matches the Sentry scrubber and collects nothing", () => {
+    const html = renderToString(<PrivacyPage />);
+    expect(html).toContain("ความเป็นส่วนตัว");
+    expect(html).toContain("ไม่มีฟอร์ม");
+    expect(html).toContain("Sentry");
+    expect(html).toContain("ไม่แนบ request headers, cookies, ข้อมูลผู้ใช้, breadcrumbs");
+    expect(html).toContain("ตัด query string");
+    expect(html).not.toMatch(/<form|mailto:|href="https?:/);
   });
 
   it("renders the Thai not-found copy", () => {

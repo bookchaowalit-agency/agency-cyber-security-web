@@ -6,27 +6,38 @@ import { canonicalUrl, siteConfig, socialImage } from '@/lib/site-config';
 import './design-floor/tokens.css';
 import './globals.css';
 import './ux-floor.css';
+import './ironveil.css';
 
-const notoSansThai = localFont({
+// Local fonts only (OFL, app/fonts/README.md): no Google Fonts request at build or run time.
+// IBM Plex Sans Thai ships as Latin and Thai subsets; the CSS stack puts Latin first and Thai second
+// (globals.css --sans), so each glyph comes from the file that has it.
+const plexLatin = localFont({
   src: [
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/NotoSansThai-Variable.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/IBMPlexSansThai-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/IBMPlexSansThai-latin-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/IBMPlexSansThai-latin-700.woff2', weight: '700', style: 'normal' },
   ],
-  variable: '--font-sans-thai',
+  variable: '--font-plex-latin',
   display: 'swap',
 });
 
-const notoSerifThai = localFont({
+const plexThai = localFont({
   src: [
-    { path: './fonts/NotoSerifThai-Variable.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/NotoSerifThai-Variable.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/NotoSerifThai-Variable.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/IBMPlexSansThai-thai-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/IBMPlexSansThai-thai-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/IBMPlexSansThai-thai-700.woff2', weight: '700', style: 'normal' },
   ],
-  variable: '--font-serif-thai',
+  variable: '--font-plex-thai',
   display: 'swap',
-  adjustFontFallback: 'Times New Roman',
+});
+
+const jetbrainsMono = localFont({
+  src: './fonts/JetBrainsMono-Latin-Variable.woff2',
+  weight: '100 800',
+  style: 'normal',
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -41,5 +52,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="th" className={`${notoSansThai.variable} ${notoSerifThai.variable}`}><body><a className="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>{children}</body></html>;
+  return <html lang="th" className={`${plexLatin.variable} ${plexThai.variable} ${jetbrainsMono.variable}`}><body><a className="skip-link" href="#main-content">ข้ามไปเนื้อหาหลัก</a>{children}</body></html>;
 }
