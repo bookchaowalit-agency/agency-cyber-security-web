@@ -8,6 +8,11 @@ export function MotionToggle() {
   const [paused, setPaused] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
 
+  // Looping motion starts only once this control works (CSS keeps it paused until data-motion-ready is set).
+  useEffect(() => {
+    ref.current?.closest('.v')?.setAttribute('data-motion-ready', '1');
+  }, []);
+
   useEffect(() => {
     const root = ref.current?.closest('.v');
     if (!root) return;
