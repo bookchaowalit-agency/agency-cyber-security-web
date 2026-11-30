@@ -22,5 +22,9 @@ export default function PrivacyPage() {
       </ul>
       <p>วัตถุประสงค์มีอย่างเดียวคือหาและแก้ข้อผิดพลาดของเว็บนี้</p>
     </section>
+    <section aria-labelledby="privacy-controller">
+      <h2 id="privacy-controller">ผู้ควบคุมข้อมูลและการติดต่อ</h2>
+      <p>เว็บไซต์นี้ดำเนินการโดยบุคคลธรรมดาในประเทศไทย ซึ่งเป็นผู้ควบคุมข้อมูลส่วนบุคคลตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ขอดู แก้ไข ลบ หรือคัดค้านการใช้ข้อมูลของคุณได้ทางอีเมล <span className="mono">bookchaowalit.work@gmail.com</span> เราตอบภายใน 30 วัน</p>
+    </section>
   </main><IronveilFooter /></div>;
 }
