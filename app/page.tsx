@@ -32,7 +32,7 @@ export default function HomePage() {
 <p style={{ margin: '0', color: '#a9c2c5' }}>เราไม่สแกนทุกอย่างแล้วส่งรายงาน 200 หน้า เราเลือกระบบที่ถ้ารั่วแล้วเจ็บที่สุด แล้วลงลึกตรงนั้น</p>
 <div className="log" role="group" aria-label="ตัวอย่างบันทึกการประเมิน">
 <div className="mono" style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderBottom: '1px solid #1d3236', color: '#7f9ea1', fontSize: '12px' }}><span>assessment.log</span><span>ตัวอย่าง</span></div>
-<div style={{ padding: '16px 14px', lineHeight: '1.9' }}>
+<div lang="en" style={{ padding: '16px 14px', lineHeight: '1.9' }}>
 <p style={{ animationDelay: '.4s' }}>$ scope --system customer-portal</p>
 <p style={{ animationDelay: '1s', color: '#7f9ea1' }}>authorised window: 10 working days</p>
 <p style={{ animationDelay: '1.6s' }}><span style={{ color: '#ff4d6d' }}>[HIGH]</span> admin panel reachable from internet</p>
