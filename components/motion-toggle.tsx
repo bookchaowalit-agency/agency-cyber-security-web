@@ -21,7 +21,7 @@ export function MotionToggle() {
   }, [paused]);
 
   return (
-    <button ref={ref} type="button" className="iv-motion mono" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
+    <button ref={ref} type="button" className="iv-motion mono" onClick={() => setPaused((value) => !value)}>
       {paused ? 'เล่นภาพเคลื่อนไหว' : 'หยุดภาพเคลื่อนไหว'}
     </button>
   );
