@@ -54,7 +54,9 @@ describe("home page", () => {
   it("makes the sample table keyboard-reachable and offers a pause control for looping motion", () => {
     const html = renderToString(<Home />);
     expect(html).toMatch(/tabindex="0" role="region" aria-label="ตาราง remediation map \(ตัวอย่าง\)"/);
-    expect(html).toContain('<button type="button" class="iv-motion mono" aria-pressed="false">หยุดภาพเคลื่อนไหว</button>');
+    expect(html).toContain('<button type="button" class="iv-motion mono">หยุดภาพเคลื่อนไหว</button>');
+    // The label names the action (pause or play), so the button must not also report a pressed state.
+    expect(html).not.toContain('aria-pressed');
   });
 
   it("links to the service page from the header nav", () => {
