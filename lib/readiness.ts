@@ -11,8 +11,8 @@ export const statusCopy: Readonly<Record<AgencyStatus, ReadinessCopy>> = {
     note: 'กำลังทดสอบ buyer, offer และ delivery economics ก่อนเปิดรับงานในขอบเขตที่ชัดเจน',
   },
   target: {
-    label: 'เตรียมไว้ใน portfolio',
-    note: 'positioning พร้อมสำหรับการทดสอบ แต่ owner และหลักฐานการส่งมอบยังต้องผ่าน gate ก่อนเปิดรับงาน',
+    label: 'กำลังเตรียมเปิดให้บริการ',
+    note: 'ขอบเขตบริการพร้อมสำหรับการทดสอบ แต่ทีมและหลักฐานการส่งมอบยังต้องผ่าน gate ก่อนเปิดรับงาน',
   },
   locked: {
     label: 'future capability',

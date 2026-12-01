@@ -6,44 +6,37 @@ import Home from '@/app/page';
 import ServicePage from '@/app/services/[slug]/page';
 import { LangText } from '@/components/lang-text';
 import { pseoService } from '@/lib/pseo';
-import type { AgencyStatus } from '@/lib/readiness';
+import { type AgencyStatus, readinessCopy } from '@/lib/readiness';
 import { site } from '@/lib/site';
 import { socialImage } from '@/lib/site-config';
 
-// 2026-11-18 review: Thai nav, honest next step for each readiness state; 2026-11-19: no sitewide cross-site footer links.
+// 2026-11-30 IRONVEIL rebrand: standalone brand, no cross-site links, design nav, honest readiness copy.
 describe('UX floor', () => {
-  it('keeps cross-site links out of the shared footer: one in-content portfolio link on the home page only', async () => {
+  it('is a standalone brand: no links to other sites or the old group on any page', async () => {
     const home = renderToString(<Home />);
     const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
-    // pSEO plan: no sitewide footer links across the 14 sites (they would read as a link network).
     for (const html of [home, service]) {
+      expect(html).not.toMatch(/href="(https?:|mailto:)/);
+      expect(html).not.toMatch(/solo empire|bookchaowalit|agency hub/i);
       const footer = html.slice(html.lastIndexOf('<footer'));
-      expect(footer).not.toMatch(/href="https:\/\/(bookchaowalit\.com|agency\.bookchaowalit\.com)\/?(agencies)?"/);
-      expect(footer).toContain('href="https://bookchaowalit.com/privacy"');
-      expect(footer).toContain('href="https://monitor.bookchaowalit.com/"');
-      expect(footer).toContain('href="mailto:bookchaowalit.work@gmail.com"');
+      expect(footer).toContain('IRONVEIL');
+      expect(footer).toContain('[LEGAL ENTITY]');
     }
-    expect(home.match(/href="https:\/\/agency\.bookchaowalit\.com[^"]*"/g)).toHaveLength(1);
-    expect(home).not.toContain('href="https://bookchaowalit.com"');
-    expect(service).not.toMatch(/href="https:\/\/agency\.bookchaowalit\.com/);
-    expect(service).not.toContain('href="https://bookchaowalit.com"');
   });
 
-  it('uses Thai nav labels that match the section headings', () => {
-    const html = renderToString(<Home />);
-    for (const label of ['ขอบเขต', 'ความพร้อม', 'บริการ']) expect(html).toContain(`>${label}</`);
-    expect(html).not.toMatch(/>Scope</);
+  it('uses the design nav labels on every page and points service pages back to the home sections', async () => {
+    const home = renderToString(<Home />);
+    const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
+    for (const label of ['/method', '/report', '/scope', '/service']) expect(home).toContain(`>${label}</`);
+    expect(home).toContain('href="#method"');
+    expect(service).toContain('href="/#method"');
+    expect(service).toContain('href="/#boundary"');
   });
 
-  it('gives each readiness state a next step without inviting an inquiry before the gate opens', () => {
-    const html = renderToString(<Home />);
-    expect(html).toContain('ดูทั้ง 14 กลุ่มงาน');
-    // The readiness note must not invite an email inquiry; the only mailto is the footer feedback link, labelled as such.
-    expect(html.match(/href="mailto:/g)).toHaveLength(1);
-    expect(html).toContain('href="mailto:bookchaowalit.work@gmail.com">Site feedback</a>');
-    expect(html).not.toContain('>Contact</a>');
-    if ((site.status as AgencyStatus) === 'locked') expect(html).toContain('ยังไม่เปิดรับงาน');
-    else expect(html).not.toContain('ยังไม่เปิดรับงาน');
+  it('keeps the readiness state honest on the service page', async () => {
+    const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
+    expect(service).toContain(readinessCopy(site.status as AgencyStatus).label);
+    expect(service).not.toContain('portfolio');
   });
 
   it('shares the Open Graph image on service pages too', async () => {

@@ -31,7 +31,7 @@ export const pseoService: PseoService = {
     "ยืนยัน asset, authorization และขอบเขตการตรวจ",
     "รวบรวม control, evidence และ known exception",
     "จัดลำดับ impact, likelihood และ remediation owner",
-    "ส่ง remediation map พร้อมวิธีทบทวนซ้ำ"
+    "ส่ง remediation map แล้วเราตรวจซ้ำให้หลังทีมคุณแก้ พร้อมวิธีที่ทีมคุณตรวจเองได้"
   ],
   "deliverables": [
     "scope และ authorization record",
@@ -46,8 +46,8 @@ export const pseoService: PseoService = {
   ],
   "readiness": "ต้องมี security lead, system owner, written authorization และวิธีจัดการข้อมูลลับก่อนเริ่มงาน",
   "agencySlug": "cyber-security",
-  "agencyName": "Cyber & Security",
-  "agencyThaiName": "ความมั่นคงปลอดภัย",
+  "agencyName": "IRONVEIL",
+  "agencyThaiName": "ประเมินความพร้อมด้านความปลอดภัย",
   "agencyStatus": "target",
   "agencyStage": "P1"
 };
