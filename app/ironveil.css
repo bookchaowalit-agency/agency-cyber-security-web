@@ -146,3 +146,8 @@
 .v:not([data-motion-ready]) .log p{opacity:1;animation:none}
 .v .iv-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .v:not([data-motion-ready]) .iv-motion{visibility:hidden}
+/* Pointer parallax: components/pointer-parallax.tsx sets --mx/--my (-1..1) on the root. `translate` is a
+   separate property from `transform`, so the existing drift and scroll animations keep running. */
+.v .core .lyr{translate:calc(var(--mx,0)*var(--depth,0px)*-1) calc(var(--my,0)*var(--depth,0px)*-1)}
+.v .l-back{--depth:8px}.v .l-mid{--depth:16px}.v .l-front{--depth:28px}
+@media (prefers-reduced-motion:reduce){.v .core .lyr{translate:none}}
