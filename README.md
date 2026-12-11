@@ -37,6 +37,8 @@ then `npm run check`) and the shared security scan on every push and PR to `main
 ## Code map
 
 - `lib/site.ts`: the vertical's copy and design tokens. `lib/pseo.ts`: the one service page's content.
+- Owner input still missing: the legal name of the provider. Set `legalEntityName` in `lib/site.ts` (empty now, so the
+  footer shows no "ให้บริการโดย" line and no placeholder). Do not invent a name; the owner supplies it.
 - `lib/site-config.ts`: reads `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_SITE_INDEXABLE`, decides indexing, builds
   absolute and canonical URLs (page URLs end in `/` because `next.config.ts` sets `trailingSlash: true`).
 - `app/robots.ts`, `app/sitemap.ts`: closed by default, open only when indexing is approved.

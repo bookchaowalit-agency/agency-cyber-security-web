@@ -109,10 +109,13 @@
 .v .btn-cyan,.v .btn-cyan:hover,.v .btn-cyan:visited,.iv-header .btn-cyan,.iv-header .btn-cyan:visited,.pseo-shell .btn-cyan{color:#071012}
 /* Keyboard-reachable scroll box for the sample table. */
 .v .iv-scroll:focus-visible{outline:3px solid #5fd4d0;outline-offset:2px}
-/* WCAG 2.2.2 pause control (components/motion-toggle.tsx). */
-.iv-motion{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #2a4a4f;border-radius:2px;background:transparent;color:#a9c2c5;font-size:13px;cursor:pointer}
+/* WCAG 2.2.2 pause control (components/motion-toggle.tsx): a small labelled button in the corner of the hero visual.
+   Sits beside .core, not inside it, because .core is aria-hidden and the control must stay keyboard-reachable. */
+.v .iv-core-frame{position:relative;justify-self:center;width:100%;max-width:600px}
+.iv-motion{position:absolute;top:8px;right:8px;z-index:4;display:inline-flex;align-items:center;gap:6px;min-width:24px;min-height:32px;padding:0 10px;border:1px solid #2a4a4f;border-radius:2px;background:rgba(7,16,18,.85);color:#a9c2c5;font-size:12px;line-height:1;cursor:pointer}
 .iv-motion:hover{color:#e6f1f2;border-color:#5fd4d0}
-.iv-motion[aria-pressed="true"]{color:#5fd4d0;border-color:#5fd4d0}
+.iv-motion:focus-visible{outline:3px solid #5fd4d0;outline-offset:2px}
+.iv-motion svg{flex:none}
 .v[data-motion="paused"] *,.v[data-motion="paused"] *::before,.v[data-motion="paused"] *::after{animation-play-state:paused!important}
 .v[data-motion="paused"] .log p{opacity:1;animation:none!important}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}.btn-cyan:hover{transform:none}}

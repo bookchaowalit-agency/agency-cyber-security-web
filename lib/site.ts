@@ -40,3 +40,7 @@ export const site = {
     }
   }
 } as const;
+
+// The legal name of the company that provides the service. Empty until the owner gives the real name:
+// the footer then shows no "ให้บริการโดย" line at all (never a placeholder). Owner: set it here, nowhere else.
+export const legalEntityName: string = '';

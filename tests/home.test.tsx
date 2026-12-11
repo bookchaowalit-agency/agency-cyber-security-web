@@ -21,7 +21,7 @@ describe("home page", () => {
     expect(html).not.toMatch(/bookchaowalit/i);
   });
 
-  it("renders the design copy: promise, sample labels, the do / do-not boundary and placeholders", () => {
+  it("renders the design copy: promise, sample labels and the do / do-not boundary", () => {
     const html = renderToString(<Home />);
     expect(text(html)).toContain(site.promise);
     expect(html).toContain('data-t="ก่อนคนอื่นรู้"');
@@ -30,7 +30,9 @@ describe("home page", () => {
     expect(html).toContain("เราไม่ทำ");
     expect(html).toContain("เฝ้าระบบ 24/7 หรือ managed security");
     expect(html).toContain("รับมือเหตุฉุกเฉินที่กำลังเกิด");
-    expect(html).toContain("[LEGAL ENTITY]");
+    // Visitors never see an owner placeholder, and the provider line stays hidden until the name is set.
+    expect(text(html)).not.toMatch(/\[(LEGAL ENTITY|CONTACT EMAIL)\]/);
+    expect(text(html)).not.toContain("ให้บริการโดย");
     expect(html).toContain('role="group" aria-label="ตัวอย่างบันทึกการประเมิน"');
     expect(html).toContain("จำกัดให้เข้าได้จากเครือข่ายภายในหรือ VPN เท่านั้น (และเพิ่ม SSO)");
   });
@@ -54,7 +56,13 @@ describe("home page", () => {
   it("makes the sample table keyboard-reachable and offers a pause control for looping motion", () => {
     const html = renderToString(<Home />);
     expect(html).toMatch(/tabindex="0" role="region" aria-label="ตาราง remediation map \(ตัวอย่าง\)"/);
-    expect(html).toContain('<button type="button" class="iv-motion mono">หยุดภาพเคลื่อนไหว</button>');
+    // A small labelled button at the corner of the hero visual, outside the aria-hidden .core so it stays reachable.
+    expect(html).toMatch(/<button type="button" class="iv-motion mono" aria-label="หยุดภาพเคลื่อนไหว">/);
+    const frame = html.indexOf('class="iv-core-frame"');
+    const button = html.indexOf('class="iv-motion mono"');
+    expect(frame).toBeGreaterThan(-1);
+    expect(button).toBeGreaterThan(frame);
+    expect(html.slice(frame, button)).toContain('class="core" aria-hidden="true"');
     // The label names the action (pause or play), so the button must not also report a pressed state.
     expect(html).not.toContain('aria-pressed');
   });
