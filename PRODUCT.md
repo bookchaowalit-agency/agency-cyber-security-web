@@ -41,3 +41,7 @@ CISO, CIO และเจ้าของระบบสำคัญ: a visitor w
 
 - Static export (`output: 'export'`): HTML, CSS and JS only, no server code.
 - Public-safe copy only: no client records, threat/health/transaction data, credentials or private links.
+- Provider name in the footer: `legalEntityName` in `lib/site.ts` is empty until the owner gives the real legal name.
+  While it is empty the footer shows no provider line (no `[LEGAL ENTITY]`-style placeholder ships to visitors).
+- Status: the home page's status block (`status --service`, under the Remediation map) is the one place that says the
+  service is not open for requests yet.

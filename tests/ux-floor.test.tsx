@@ -4,10 +4,11 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import Home from '@/app/page';
 import ServicePage from '@/app/services/[slug]/page';
+import { IronveilFooter } from '@/components/ironveil-chrome';
 import { LangText } from '@/components/lang-text';
 import { pseoService } from '@/lib/pseo';
 import { type AgencyStatus, readinessCopy } from '@/lib/readiness';
-import { site } from '@/lib/site';
+import { legalEntityName, site } from '@/lib/site';
 import { socialImage } from '@/lib/site-config';
 
 // 2026-11-30 IRONVEIL rebrand: standalone brand, no cross-site links, design nav, honest readiness copy.
@@ -20,8 +21,20 @@ describe('UX floor', () => {
       expect(html).not.toMatch(/solo empire|bookchaowalit|agency hub/i);
       const footer = html.slice(html.lastIndexOf('<footer'));
       expect(footer).toContain('IRONVEIL');
-      expect(footer).toContain('[LEGAL ENTITY]');
+      expect(footer).not.toMatch(/\[(LEGAL ENTITY|CONTACT EMAIL)\]/);
+      expect(footer).not.toContain('ให้บริการโดย');
     }
+  });
+
+  it('shows the provider line only once the owner has set the legal name, and never a placeholder', () => {
+    // The shipped constant is empty, so the footer has no provider line until the owner fills it in.
+    expect(legalEntityName).toBe('');
+    const empty = renderToString(<IronveilFooter />);
+    expect(empty).not.toContain('ให้บริการโดย');
+    // Rendering with a name (a test fixture, not a real company) proves the line appears when it is set.
+    const filled = renderToString(<IronveilFooter legalName="Test Provider Co." />);
+    expect(filled).toContain('ให้บริการโดย Test Provider Co.');
+    expect(filled).not.toMatch(/\[(LEGAL ENTITY|CONTACT EMAIL)\]/);
   });
 
   it('uses the design nav labels on every page and points service pages back to the home sections', async () => {
