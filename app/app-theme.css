@@ -1,0 +1,23 @@
+/*
+ * IRONVEIL visual world (terminal black / cyan / ghost state), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #071012;
+  --color-surface: #0b1719;
+  --color-fg: #e6f1f2;
+  --color-fg-muted: #a9c2c5;
+  --color-accent: #5fd4d0;
+  --color-accent-fg: #071012;
+  --color-border: #1d3236;
+  --color-focus: #5fd4d0;
+
+  /* Local fonts only (app/layout.tsx, next/font/local): Latin face first, Thai face for Thai glyphs. */
+  --font-sans: var(--font-plex-latin), var(--font-plex-thai), system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: var(--font-jetbrains-mono), var(--font-plex-thai), ui-monospace, "SFMono-Regular", Consolas, monospace;
+  /* Focus ring/lines >= 3:1 on --bg; accent as text >= 4.5:1 on --bg and --panel. */
+  --focus: #5fd4d0;
+  --accent-text: #5fd4d0;
+}
