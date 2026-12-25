@@ -40,7 +40,7 @@ describe('UX floor', () => {
   it('uses the design nav labels on every page and points service pages back to the home sections', async () => {
     const home = renderToString(<Home />);
     const service = renderToString(await ServicePage({ params: Promise.resolve({ slug: pseoService.slug }) }));
-    for (const label of ['/method', '/report', '/scope', '/service']) expect(home).toContain(`>${label}</`);
+    for (const label of ['ขั้นตอน', 'ตัวอย่างรายงาน', 'ขอบเขต', 'บริการ']) expect(home).toContain(`>${label}</`);
     expect(home).toContain('href="#method"');
     expect(service).toContain('href="/#method"');
     expect(service).toContain('href="/#boundary"');

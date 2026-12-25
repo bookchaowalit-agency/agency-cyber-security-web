@@ -22,29 +22,29 @@ export const pseoService: PseoService = {
   "kind": "service",
   "slug": "security-readiness-assessment",
   "name": "Security readiness assessment",
-  "title": "Security Readiness Assessment สำหรับระบบที่ต้องลดความเสี่ยง",
-  "description": "ทบทวนระบบหนึ่งขอบเขต จัดลำดับความเสี่ยง และส่ง remediation map ที่ตรวจซ้ำได้",
-  "intent": "ต้องการรู้ว่าความเสี่ยงของระบบดิจิทัลหรือ cyber-physical อยู่ตรงไหนและควรแก้อะไรก่อน",
+  "title": "ประเมินความพร้อมด้านความปลอดภัยของระบบสำคัญ",
+  "description": "ตรวจระบบหนึ่งขอบเขต เรียงความเสี่ยง และส่งแผนแก้ที่ตรวจซ้ำได้",
+  "intent": "ต้องการรู้ว่าระบบดิจิทัลหรือระบบควบคุมอุปกรณ์เสี่ยงตรงไหน และควรแก้อะไรก่อน",
   "buyer": "CISO, CIO และเจ้าของระบบสำคัญ",
-  "context": "เริ่มจาก authorized scope และหลักฐานที่ตรวจได้ ไม่ใช่ managed security, 24/7 response หรือการทดสอบระบบโดยไม่มี permission",
+  "context": "เริ่มจากขอบเขตที่คุณอนุญาตและหลักฐานที่ตรวจได้ ไม่ใช่บริการดูแลความปลอดภัยแทน (managed security) ไม่รับมือเหตุ 24/7 และไม่ทดสอบระบบโดยไม่ได้รับอนุญาต",
   "workflow": [
-    "ยืนยัน asset, authorization และขอบเขตการตรวจ",
-    "รวบรวม control, evidence และ known exception",
-    "จัดลำดับ impact, likelihood และ remediation owner",
-    "ส่ง remediation map แล้วเราตรวจซ้ำให้หลังทีมคุณแก้ พร้อมวิธีที่ทีมคุณตรวจเองได้"
+    "ตกลงว่าจะตรวจระบบไหน ใครอนุญาต และตรวจถึงแค่ไหน",
+    "รวบรวมมาตรการป้องกัน หลักฐาน และข้อยกเว้นที่รู้อยู่แล้ว",
+    "เรียงตามผลกระทบและโอกาสเกิด พร้อมระบุคนรับผิดชอบแก้",
+    "ส่งแผนแก้ แล้วเราตรวจซ้ำให้หลังทีมคุณแก้ พร้อมวิธีที่ทีมคุณตรวจเองได้"
   ],
   "deliverables": [
-    "scope และ authorization record",
-    "risk/control/evidence map",
-    "prioritized remediation backlog",
-    "readout สำหรับ CISO/CIO และ review checklist"
+    "บันทึกขอบเขตและการอนุญาตให้ตรวจ",
+    "ตารางความเสี่ยง มาตรการป้องกัน และหลักฐาน",
+    "รายการแก้ไขเรียงตามความสำคัญ",
+    "สรุปสำหรับ CISO/CIO และรายการตรวจทาน"
   ],
   "evidence": [
-    "ไม่เปิดเผย threat data หรือ system details บน public website",
-    "ไม่อ้าง certification, penetration test หรือ 24/7 monitoring",
-    "ผลการประเมินจริงต้องมาจาก authorized environment และผู้มีคุณสมบัติเหมาะสม"
+    "เว็บนี้ไม่เปิดเผยข้อมูลภัยคุกคามหรือรายละเอียดระบบ",
+    "ไม่อ้างใบรับรอง การทดสอบเจาะระบบ หรือการเฝ้าระวัง 24/7",
+    "ผลประเมินจริงต้องมาจากระบบที่ได้รับอนุญาต และตรวจโดยผู้มีคุณสมบัติเหมาะสม"
   ],
-  "readiness": "ต้องมี security lead, system owner, written authorization และวิธีจัดการข้อมูลลับก่อนเริ่มงาน",
+  "readiness": "ต้องมีหัวหน้าด้านความปลอดภัย เจ้าของระบบ หนังสืออนุญาต และวิธีจัดการข้อมูลลับก่อนเริ่มงาน",
   "agencySlug": "cyber-security",
   "agencyName": "IRONVEIL",
   "agencyThaiName": "ประเมินความพร้อมด้านความปลอดภัย",
