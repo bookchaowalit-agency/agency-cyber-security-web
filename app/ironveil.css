@@ -154,3 +154,5 @@
 .v .core .lyr{translate:calc(var(--mx,0)*var(--depth,0px)*-1) calc(var(--my,0)*var(--depth,0px)*-1)}
 .v .l-back{--depth:8px}.v .l-mid{--depth:16px}.v .l-front{--depth:28px}
 @media (prefers-reduced-motion:reduce){.v .core .lyr{translate:none}}
+/* Phones: the sample table reads as one card per risk instead of a cut-off grid. */
+@media (max-width:640px){.v table{display:block;min-width:0}.v thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.v tbody,.v tr,.v td{display:block}.v tbody tr{padding:12px 0;border-top:1px solid #1d3236}.v td{padding:6px 16px}.v td::before{content:attr(data-label);display:block;font-size:12px;color:#7f9ea1}}

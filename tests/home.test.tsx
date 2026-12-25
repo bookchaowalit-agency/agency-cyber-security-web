@@ -55,7 +55,7 @@ describe("home page", () => {
 
   it("makes the sample table keyboard-reachable and offers a pause control for looping motion", () => {
     const html = renderToString(<Home />);
-    expect(html).toMatch(/tabindex="0" role="region" aria-label="ตาราง remediation map \(ตัวอย่าง\)"/);
+    expect(html).toMatch(/tabindex="0" role="region" aria-label="ตารางแก้อะไรก่อน \(ตัวอย่าง\)"/);
     // A small labelled button at the corner of the hero visual, outside the aria-hidden .core so it stays reachable.
     expect(html).toMatch(/<button type="button" class="iv-motion mono" aria-label="หยุดภาพเคลื่อนไหว">/);
     const frame = html.indexOf('class="iv-core-frame"');
@@ -84,7 +84,7 @@ describe("service page", () => {
       expect(html).toContain(item.replace(/&/g, "&amp;"));
     }
     expect(html).toContain(pseoService.readiness);
-    expect(html).toContain("no inquiry intake");
+    expect(html).toContain("ยังไม่เปิดรับคำขอประเมิน");
     expect(html).toContain("IRONVEIL");
     expect(html).not.toMatch(/solo empire|bookchaowalit/i);
     expect(html).toContain('type="application/ld+json"');
@@ -96,7 +96,8 @@ describe("services index and 404", () => {
     const html = renderToString(<ServicesPage />);
     expect(html).toContain(pseoService.title);
     expect(html).toMatch(new RegExp(`href="/services/${pseoService.slug}/?"`));
-    expect(html).toContain("public-safe · no inquiry intake");
+    expect(html).toContain("ยังไม่เปิดรับคำขอประเมิน");
+    expect(html).not.toMatch(/<form/);
   });
 
   it("renders a privacy notice that matches the Sentry scrubber and collects nothing", () => {
@@ -111,6 +112,7 @@ describe("services index and 404", () => {
 
   it("renders the Thai not-found copy", () => {
     expect(renderToString(<NotFound />)).toContain("ไม่พบหน้านี้");
+    expect(renderToString(<NotFound />)).toContain('href="/"');
   });
 });
 
