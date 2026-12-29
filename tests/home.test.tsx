@@ -112,7 +112,7 @@ describe("services index and 404", () => {
 
   it("renders the Thai not-found copy", () => {
     expect(renderToString(<NotFound />)).toContain("ไม่พบหน้านี้");
-    expect(renderToString(<NotFound />)).toContain('href="/"');
+    expect(renderToString(<NotFound />).match(/<main[\s\S]*<\/main>/)?.[0]).toContain('href="/"');
   });
 });
 
