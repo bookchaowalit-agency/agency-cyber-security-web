@@ -96,7 +96,9 @@ describe("services index and 404", () => {
     const html = renderToString(<ServicesPage />);
     expect(html).toContain(pseoService.title);
     expect(html).toMatch(new RegExp(`href="/services/${pseoService.slug}/?"`));
-    expect(html).toContain("ยังไม่เปิดรับคำขอประเมิน");
+    const footer = html.match(/<footer class="pseo-footer">[\s\S]*?<\/footer>/)?.[0] ?? "";
+    expect(html.replace(footer, "")).toContain("ยังไม่เปิดรับคำขอประเมิน");
+    expect(footer).toContain("ยังไม่เปิดรับคำขอประเมิน");
     expect(html).not.toMatch(/<form/);
   });
 
