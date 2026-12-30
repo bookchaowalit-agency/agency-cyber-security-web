@@ -6,7 +6,7 @@ export const metadata = pageMetadata('ความเป็นส่วนตั
 // Matches lib/sentry.ts (sentryOptions + scrubEvent). Change both together.
 export default function PrivacyPage() {
   return <div className="pseo-shell"><IronveilHeader /><main id="main-content" className="pseo-main iv-privacy">
-    <p className="pseo-eyebrow">PRIVACY</p>
+    
     <h1>ความเป็นส่วนตัว</h1>
     <section aria-labelledby="privacy-collect">
       <h2 id="privacy-collect">ข้อมูลที่เว็บนี้ไม่เก็บ</h2>

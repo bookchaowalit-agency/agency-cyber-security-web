@@ -41,7 +41,7 @@ describe("service route", () => {
     expect(known.title).toBe(pseoService.title);
     expect(known.description).toBe(pseoService.description);
     const unknown = await generateMetadata(params("no-such-service"));
-    expect(unknown.title).toBe("Service");
+    expect(unknown.title).toBe("บริการ");
   });
 
   it("calls notFound() for an unknown slug", async () => {
